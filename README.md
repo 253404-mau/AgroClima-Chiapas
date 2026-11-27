@@ -6,14 +6,7 @@ El propósito central del proyecto es ofrecer una herramienta de soporte técnic
 Arquitectura Técnica y Estructuras de Datos
 Para garantizar un rendimiento óptimo sin depender de motores de bases de datos externos ni de librerías prefabricadas de colecciones, la arquitectura del sistema implementa siete estructuras de datos fundamentales desarrolladas íntegramente desde cero mediante punteros, nodos y arreglos estáticos propios:
 
-Catálogo Histórico (Arreglo Estático): Almacena la carga inicial completa del conjunto de datos en memoria contigua. Implementa algoritmos propios de ordenamiento (MergeSort para variables climáticas y QuickSort para ordenamiento cronológico) como precondición para ejecutar Búsqueda Binaria en tiempo 
-𝑂
-(
-log
-⁡
-𝑛
-)
-O(logn).
+Catálogo Histórico (Arreglo Estático): Almacena los registros en memoria contigua y permite combinar arreglos de varias cargas. Implementa MergeSort por temperatura máxima, QuickSort cronológico por fecha y Búsqueda Binaria por fecha. La búsqueda binaria es O(log n) sobre datos ordenados; la primera búsqueda tras una modificación ordena previamente el catálogo.
 
 Monitor de Lecturas Recientes (Pila / Stack LIFO): Gestiona el historial inmediato de observaciones satelitales ingresadas al sistema, permitiendo consultar las últimas lecturas registradas en tiempo constante 
 𝑂
@@ -58,9 +51,9 @@ docs/: Aloja el reporte técnico final en formato PDF, diagramas de arquitectura
 
 src/com/agroclima/modelos/: Define las entidades del dominio (RegistroClimatico y ReporteAgricola).
 
-src/com/agroclima/estructuras/: Contiene la implementación pura de las siete estructuras de datos, sus respectivos nodos y algoritmos de ordenamiento y búsqueda.
+src/com/agroclima/estructuras/: Contiene la implementación pura de las siete estructuras de datos, sus respectivos nodos y algoritmos de ordenamiento y búsqueda. `CatalogoArreglo` implementa la primera estructura y acepta registros de una o varias cargas.
 
-src/com/agroclima/servicios/: Incluye el lector y limpiador de archivos CSV (LectorCSVNasa) junto con el orquestador central de operaciones (GestorAgroClima).
+src/com/agroclima/servicios/: Incluye el lector y limpiador de archivos CSV (LectorCSVNasa) junto con el orquestador central de operaciones (GestorAgroClima). El lector recibe la ruta del CSV en tiempo de ejecución, reconoce el bloque de metadatos NASA POWER y detecta las columnas por nombre, independientemente de su orden.
 
 src/com/agroclima/excepciones/: Agrupa las excepciones personalizadas para el control seguro de desbordamientos, estructuras vacías y registros no encontrados.
 
@@ -75,7 +68,7 @@ Bash
 mkdir -p bin
 javac -d bin -sourcepath src src/com/agroclima/Main.java
 java -cp bin com.agroclima.Main
-Al iniciar, el sistema cargará automáticamente el archivo ubicado en data/nasa_power_chiapas_2026.csv, poblará de manera simultánea las estructuras de datos correspondientes y desplegará el menú interactivo para operar cada módulo analítico.
+La carga de datos debe recibir la ruta del archivo CSV elegida por el usuario; no se codifica una ruta única en el lector. `LectorCSVNasa.cargarDesdeArchivo(rutaArchivo, nombreZonaOpcional)` valida y carga las filas válidas de una exportación NASA POWER. El resultado se puede inicializar en `CatalogoArreglo` y combinar con registros de archivos adicionales durante la ejecución.
 
 Contexto Académico y Equipo de Desarrollo
 Este software fue desarrollado como Proyecto Integrador para la asignatura de Estructura de Datos del programa de Ingeniería en Tecnologías de la Información e Innovación Digital (IT2iD) en la Universidad Politécnica de Chiapas (UPChiapas), durante el periodo cuatrimestral C3-2026.
