@@ -8,21 +8,11 @@ Para garantizar un rendimiento óptimo sin depender de motores de bases de datos
 
 Catálogo Histórico (Arreglo Estático): Almacena los registros en memoria contigua y permite combinar arreglos de varias cargas. Implementa MergeSort por temperatura máxima, QuickSort cronológico por fecha y Búsqueda Binaria por fecha. La búsqueda binaria es O(log n) sobre datos ordenados; la primera búsqueda tras una modificación ordena previamente el catálogo.
 
-Monitor de Lecturas Recientes (Pila / Stack LIFO): Gestiona el historial inmediato de observaciones satelitales ingresadas al sistema, permitiendo consultar las últimas lecturas registradas en tiempo constante 
-𝑂
-(
-1
-)
-O(1).
+Monitor de Lecturas Recientes (Pila / Stack LIFO): `PilaAlertas` conserva las observaciones satelitales en nodos enlazados y permite agregar, consultar o retirar la lectura más reciente en O(1), así como obtener las últimas N sin modificar la pila.
 
-Bitácora de Olas de Calor (Lista Enlazada Doble): Administra dinámicamente los días que superan umbrales térmicos críticos, facilitando la inserción y eliminación bidireccional de anomalías sin necesidad de redimensionar bloques de memoria.
+Bitácora de Olas de Calor (Lista Enlazada Doble): `ListaOlasCalor` administra dinámicamente registros sobre el umbral térmico. Permite insertar en ambos extremos en O(1), cargar eventos desde el catálogo y eliminarlos por fecha y municipio recorriendo la lista en O(n).
 
-Ventanilla de Atención Agrícola (Cola / Queue FIFO): Procesa los reportes de afectaciones enviados por productores y comunidades rurales en estricto orden de llegada, asegurando equidad operativa en cada operación de encolado y desencolado en 
-𝑂
-(
-1
-)
-O(1).
+Ventanilla de Atención Agrícola (Cola / Queue FIFO): `ColaReportes` procesa reportes en orden de llegada mediante nodos enlazados; encolar, consultar el frente y desencolar toman O(1).
 
 Despacho de Emergencias (Cola con Prioridad / Max-Heap): Estructura basada en un montículo binario sobre arreglo que ordena automáticamente los eventos climáticos según la severidad de su precipitación o estrés térmico, garantizando la extracción inmediata del riesgo más crítico en 
 𝑂
