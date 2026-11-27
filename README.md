@@ -14,23 +14,11 @@ Bitácora de Olas de Calor (Lista Enlazada Doble): `ListaOlasCalor` administra d
 
 Ventanilla de Atención Agrícola (Cola / Queue FIFO): `ColaReportes` procesa reportes en orden de llegada mediante nodos enlazados; encolar, consultar el frente y desencolar toman O(1).
 
-Despacho de Emergencias (Cola con Prioridad / Max-Heap): Estructura basada en un montículo binario sobre arreglo que ordena automáticamente los eventos climáticos según la severidad de su precipitación o estrés térmico, garantizando la extracción inmediata del riesgo más crítico en 
-𝑂
-(
-log
-⁡
-𝑛
-)
-O(logn).
+Despacho de Emergencias (Cola con Prioridad / Max-Heap): `ColaPrioridadEmergencias` usa un arreglo redimensionable y prioriza mayor precipitación diaria; en caso de empate, mayor temperatura máxima. Insertar y extraer toman O(log n), consultar el máximo O(1), y obtener el Top N no altera el montículo.
 
-Indexación y Estadísticas (Árbol Binario de Búsqueda / BST): Organiza los registros diarios según su radiación solar o temperatura máxima para generar reportes ordenados mediante recorridos In-Order, además de calcular promedios acumulados por subárbol a través de recorridos Post-Order.
+Indexación y Estadísticas (Árbol Binario de Búsqueda / BST): `ArbolClimaticoBST` organiza registros por radiación solar y fecha, conserva días con radiación repetida y permite eliminar nodos usando su sucesor In-Order. Sus recorridos In-Order y Pre-Order, el promedio Post-Order y el filtrado por municipio recorren el árbol en O(n); las operaciones de búsqueda son O(log n) promedio y O(n) en el peor caso.
 
-Consultas Geográficas y Temporales (Tabla Hash / HashMap): Implementa una función hash polinómica con resolución de colisiones mediante encadenamiento separado (Separate Chaining) y redimensionamiento dinámico (rehashing), permitiendo recuperar todos los registros asociados a un municipio o mes específico en tiempo promedio 
-𝑂
-(
-1
-)
-O(1).
+Consultas Geográficas y Temporales (Tabla Hash / HashMap): `TablaHashMunicipios` usa una función hash polinómica, encadenamiento separado y redimensionamiento al siguiente tamaño primo cuando el factor de carga supera 0.75. Cada clave normalizada conserva todos sus registros en una lista propia; la búsqueda de claves es O(1) promedio, además del costo de devolver el arreglo con sus registros.
 
 Estructura del Repositorio
 El código fuente y los recursos del proyecto se encuentran organizados bajo una arquitectura modular orientada a objetos:
@@ -41,7 +29,7 @@ docs/: Aloja el reporte técnico final en formato PDF, diagramas de arquitectura
 
 src/com/agroclima/modelos/: Define las entidades del dominio (RegistroClimatico y ReporteAgricola).
 
-src/com/agroclima/estructuras/: Contiene la implementación pura de las siete estructuras de datos, sus respectivos nodos y algoritmos de ordenamiento y búsqueda. `CatalogoArreglo` implementa la primera estructura y acepta registros de una o varias cargas.
+src/com/agroclima/estructuras/: Contiene la implementación pura de las siete estructuras de datos, sus respectivos nodos y algoritmos de ordenamiento y búsqueda. Incluye `CatalogoArreglo`, `PilaAlertas`, `ListaOlasCalor`, `ColaReportes`, `ColaPrioridadEmergencias`, `ArbolClimaticoBST` y `TablaHashMunicipios`.
 
 src/com/agroclima/servicios/: Incluye el lector y limpiador de archivos CSV (LectorCSVNasa) junto con el orquestador central de operaciones (GestorAgroClima). El lector recibe la ruta del CSV en tiempo de ejecución, reconoce el bloque de metadatos NASA POWER y detecta las columnas por nombre, independientemente de su orden.
 
